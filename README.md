@@ -13,7 +13,7 @@
 - **Save:** `Ctrl+S` as PNG or JPG.
 - Sharp on high-DPI screens, dark theme.
 
-The interface is in Turkish for now.
+The interface is in English, or in Turkish when Windows is set to Turkish.
 
 ## Download
 Get `HizliGorsel.exe` from the [Releases](../../releases) page and double-click it.
@@ -27,5 +27,18 @@ Nothing to install. The .NET compiler that ships with Windows is enough:
 & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -codepage:65001 -target:winexe -out:HizliGorsel.exe -r:System.Windows.Forms.dll -r:System.Drawing.dll HizliGorsel.cs Ui.cs
 ```
 
-## License
+---
+
+## Türkçe
+
+**Windows için küçük, hızlı ve sade görsel düzenleyici.** Kurulum yok, tek exe (~35 KB). Windows Türkçeyse arayüz Türkçe açılır.
+
+- **Kalem** `P`, **Silgi** `E` (şeffaf yapar), **Metin** `T` (tıkla, yaz, Enter), **Kırp** `C` (sürükle, **Kırp** düğmesi ya da Enter).
+- **Yakınlaştır:** `Ctrl + tekerlek`, `Ctrl+0` sığdır, `Ctrl+1` gerçek boyut. Boşluk ya da orta tuşla sürükleyip kaydır.
+- **Geri al / ileri al:** `Ctrl+Z` / `Ctrl+Y`. Kalınlık için `[` ve `]`.
+- **Aç:** Sürükle-bırak, `Ctrl+V` (ekran görüntüsü), `Ctrl+O`. **Kaydet:** `Ctrl+S` ile PNG ya da JPG.
+
+**İndir:** [Releases](../../releases) sayfasından `HizliGorsel.exe`yi indir ve çift tıkla. "Bilinmeyen yayımcı" uyarısında **Ek bilgi → Yine de çalıştır**.
+
+## License / Lisans
 MIT

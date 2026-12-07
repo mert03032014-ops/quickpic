@@ -45,29 +45,29 @@ class HizliGorsel : Form
 
     HizliGorsel()
     {
-        Text = "Hızlı Görsel"; ClientSize = Ui.StartSize(1150, 740); BackColor = BG; ForeColor = TXT;
+        Text = Ui.T("Hızlı Görsel"); ClientSize = Ui.StartSize(1150, 740); BackColor = BG; ForeColor = TXT;
         Font = new Font("Segoe UI", 9.5f); KeyPreview = true; AllowDrop = true; StartPosition = FormStartPosition.CenterScreen;
         Icon = Ui.AppIcon(Ui.G.Pen);
 
-        bar.Items.Add(Ui.Btn(Ui.G.Open, "Aç", "Ctrl+O", (s, e) => OpenDialog()));
-        saveBtn = Ui.Btn(Ui.G.Save, "Kaydet", "Ctrl+S", (s, e) => Save()); saveBtn.Enabled = false; bar.Items.Add(saveBtn);
+        bar.Items.Add(Ui.Btn(Ui.G.Open, Ui.T("Aç"), "Ctrl+O", (s, e) => OpenDialog()));
+        saveBtn = Ui.Btn(Ui.G.Save, Ui.T("Kaydet"), "Ctrl+S", (s, e) => Save()); saveBtn.Enabled = false; bar.Items.Add(saveBtn);
         bar.Items.Add(Ui.Sep());
-        AddTool(Tool.Pen, Ui.G.Pen, "Kalem", "P"); AddTool(Tool.Eraser, Ui.G.Eraser, "Silgi", "E"); AddTool(Tool.Text, Ui.G.Text, "Metin", "T"); AddTool(Tool.Crop, Ui.G.Crop, "Kırp", "C");
+        AddTool(Tool.Pen, Ui.G.Pen, Ui.T("Kalem"), "P"); AddTool(Tool.Eraser, Ui.G.Eraser, Ui.T("Silgi"), "E"); AddTool(Tool.Text, Ui.G.Text, Ui.T("Metin"), "T"); AddTool(Tool.Crop, Ui.G.Crop, Ui.T("Kırp"), "C");
         bar.Items.Add(Ui.Sep());
-        colorBtn = Ui.Btn(Ui.G.Color, "Renk", "", (s, e) => PickColor()); colorBtn.Image = Swatch(); bar.Items.Add(colorBtn);
+        colorBtn = Ui.Btn(Ui.G.Color, Ui.T("Renk"), "", (s, e) => PickColor()); colorBtn.Image = Swatch(); bar.Items.Add(colorBtn);
         sizeBar.BackColor = PANEL;
         sizeBar.ValueChanged += (s, e) => { size = sizeBar.Value; sizeLbl.Text = size.ToString(); };
-        bar.Items.Add(new ToolStripLabel("Kalınlık") { ForeColor = Ui.DIM });
+        bar.Items.Add(new ToolStripLabel(Ui.T("Kalınlık")) { ForeColor = Ui.DIM });
         bar.Items.Add(new ToolStripControlHost(sizeBar));
         bar.Items.Add(sizeLbl);
         bar.Items.Add(Ui.Sep());
-        undoBtn = Ui.Btn(Ui.G.Undo, "Geri al", "Ctrl+Z", (s, e) => Undo()); redoBtn = Ui.Btn(Ui.G.Redo, "İleri al", "Ctrl+Y", (s, e) => Redo());
+        undoBtn = Ui.Btn(Ui.G.Undo, Ui.T("Geri al"), "Ctrl+Z", (s, e) => Undo()); redoBtn = Ui.Btn(Ui.G.Redo, Ui.T("İleri al"), "Ctrl+Y", (s, e) => Redo());
         bar.Items.Add(undoBtn); bar.Items.Add(redoBtn);
         bar.Items.Add(Ui.Sep());
-        bar.Items.Add(Ui.Btn('', "Uzaklaş", "Ctrl+-", (s, e) => ZoomCenter(0.8f)));
+        bar.Items.Add(Ui.Btn('', Ui.T("Uzaklaş"), "Ctrl+-", (s, e) => ZoomCenter(0.8f)));
         bar.Items.Add(zoomLbl);
-        bar.Items.Add(Ui.Btn('', "Yakınlaş", "Ctrl++", (s, e) => ZoomCenter(1.25f)));
-        bar.Items.Add(Ui.Btn('', "Sığdır", "Ctrl+0", (s, e) => ZoomFit()));
+        bar.Items.Add(Ui.Btn('', Ui.T("Yakınlaş"), "Ctrl++", (s, e) => ZoomCenter(1.25f)));
+        bar.Items.Add(Ui.Btn('', Ui.T("Sığdır"), "Ctrl+0", (s, e) => ZoomFit()));
         SetTool(Tool.Pen); RefreshBtns();
 
         canvas.Dock = DockStyle.Fill; canvas.BackColor = BG;
@@ -117,8 +117,8 @@ class HizliGorsel : Form
         tool = t;
         foreach (var kv in toolBtns) kv.Value.Checked = kv.Key == t;
         canvas.Cursor = t == Tool.Text ? Cursors.IBeam : Cursors.Cross;
-        if (t == Tool.Crop) Say("Kalacak alanı sürükle, sonra Kırp düğmesine ya da Enter'a bas");
-        if (t == Tool.Text) Say("Yazmak istediğin yere tıkla, yaz, Enter'a bas");
+        if (t == Tool.Crop) Say(Ui.T("Kalacak alanı sürükle, sonra Kırp düğmesine ya da Enter'a bas"));
+        if (t == Tool.Text) Say(Ui.T("Yazmak istediğin yere tıkla, yaz, Enter'a bas"));
         canvas.Invalidate();
     }
     void PickColor()
@@ -143,7 +143,7 @@ class HizliGorsel : Form
     // ---- açma / kaydetme ----
     void OpenDialog()
     {
-        using (var d = new OpenFileDialog { Filter = "Görseller|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp;*.tif;*.tiff|Tüm dosyalar|*.*" })
+        using (var d = new OpenFileDialog { Filter = Ui.T("Görseller|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp;*.tif;*.tiff|Tüm dosyalar|*.*") })
             if (d.ShowDialog(this) == DialogResult.OK) OpenFile(d.FileName);
     }
     void OpenFile(string path)
@@ -153,9 +153,9 @@ class HizliGorsel : Form
             using (var fs = new FileStream(path, FileMode.Open, FileAccess.Read))
             using (var src = Image.FromStream(fs)) SetImage(new Bitmap(src));
             fileName = Path.GetFileNameWithoutExtension(path);
-            Text = "Hızlı Görsel: " + Path.GetFileName(path);
+            Text = Ui.T("Hızlı Görsel: ") + Path.GetFileName(path);
         }
-        catch { MessageBox.Show(this, "Bu dosya açılamadı. (WebP gibi bazı türleri Windows desteklemeyebilir.)", "Hızlı Görsel"); }
+        catch { MessageBox.Show(this, Ui.T("Bu dosya açılamadı. (WebP gibi bazı türleri Windows desteklemeyebilir.)"), Ui.T("Hızlı Görsel")); }
     }
     void SetImage(Bitmap b)
     {
@@ -186,7 +186,7 @@ class HizliGorsel : Form
                 }
             }
             else img.Save(d.FileName, ImageFormat.Png);
-            Say("Kaydedildi: " + d.FileName);
+            Say(Ui.T("Kaydedildi: ") + d.FileName);
         }
     }
 
@@ -251,7 +251,7 @@ class HizliGorsel : Form
         var g = e.Graphics;
         if (img == null)
         {
-            TextRenderer.DrawText(g, "Bir görsel sürükle, Ctrl+V ile yapıştır ya da Ctrl+O ile aç", new Font("Segoe UI", 14), canvas.ClientRectangle, Color.FromArgb(138, 138, 160), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            TextRenderer.DrawText(g, Ui.T("Bir görsel sürükle, Ctrl+V ile yapıştır ya da Ctrl+O ile aç"), new Font("Segoe UI", 14), canvas.ClientRectangle, Color.FromArgb(138, 138, 160), TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
             return;
         }
         var v = View();
@@ -332,7 +332,7 @@ class HizliGorsel : Form
         canvas.Invalidate(Rectangle.Round(new RectangleF(v.X + Math.Min(a.X, b.X) / s - pad, v.Y + Math.Min(a.Y, b.Y) / s - pad, Math.Abs(a.X - b.X) / s + pad * 2, Math.Abs(a.Y - b.Y) / s + pad * 2)));
     }
 
-    // kırpma alanının köşesinde çıkan "Kırp" ve "İptal" düğmeleri
+    // kırpma alanının köşesinde çıkan Ui.T("Kırp") ve "İptal" düğmeleri
     Button cropOk, cropNo;
     Button CropButton(string text, Color bg, EventHandler click)
     {
@@ -341,7 +341,7 @@ class HizliGorsel : Form
             Text = text, Visible = false, FlatStyle = FlatStyle.Flat, BackColor = bg, ForeColor = Color.White, Cursor = Cursors.Hand,
             Font = new Font(text.Length > 2 ? "Segoe UI" : "Segoe MDL2 Assets", 10f, FontStyle.Bold), AutoSize = true, Height = Ui.Px(34), Padding = new Padding(Ui.Px(6), 0, Ui.Px(6), 0)
         };
-        if (text.Length > 2) b.Text = "Kırp";
+        if (text.Length > 2) b.Text = Ui.T("Kırp");
         b.FlatAppearance.BorderSize = 0; b.Click += click; b.TabStop = false;
         return b;
     }
@@ -366,7 +366,7 @@ class HizliGorsel : Form
         Snap();
         var n = img.Clone(r, PixelFormat.Format32bppArgb);
         img.Dispose(); img = n; // kırpmadan önceki hali geri al listesinde
-        crop = null; ZoomFit(); Say("Kırpıldı (" + img.Width + "×" + img.Height + ")");
+        crop = null; ZoomFit(); Say(Ui.T("Kırpıldı (") + img.Width + "×" + img.Height + ")");
     }
 
     // ---- metin ----
@@ -412,7 +412,7 @@ class HizliGorsel : Form
             case Keys.Control | Keys.S: Save(); return true;
             case Keys.Control | Keys.O: OpenDialog(); return true;
             case Keys.Control | Keys.V:
-                if (Clipboard.ContainsImage()) { SetImage(new Bitmap(Clipboard.GetImage())); fileName = "yapistirilan"; Say("Panodaki görsel açıldı"); }
+                if (Clipboard.ContainsImage()) { SetImage(new Bitmap(Clipboard.GetImage())); fileName = "yapistirilan"; Say(Ui.T("Panodaki görsel açıldı")); }
                 else if (Clipboard.ContainsFileDropList() && Clipboard.GetFileDropList().Count > 0) OpenFile(Clipboard.GetFileDropList()[0]);
                 return true;
             case Keys.P: SetTool(Tool.Pen); return true;

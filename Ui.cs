@@ -170,6 +170,74 @@ static class Ui
         public override Color MenuItemBorder { get { return HOVER; } }
     }
 
+    // ---- dil: Windows Türkçeyse Türkçe, değilse İngilizce ----
+    // İstenirse ortam değişkeniyle zorlanabilir: QUICK_LANG=en ya da tr
+    public static readonly bool TR = (Environment.GetEnvironmentVariable("QUICK_LANG") ?? System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName) == "tr";
+    static readonly System.Collections.Generic.Dictionary<string, string> EN = new System.Collections.Generic.Dictionary<string, string>
+    {
+        { "Hızlı Görsel", "QuickPic" },
+        { "Hızlı Görsel: ", "QuickPic: " },
+        { "Hızlı Video", "QuickCut" },
+        { "Hızlı Video: ", "QuickCut: " },
+        { "Aç", "Open" },
+        { "Kaydet", "Save" },
+        { "Renk", "Color" },
+        { "Kalınlık", "Size" },
+        { "Geri al", "Undo" },
+        { "İleri al", "Redo" },
+        { "Uzaklaş", "Zoom out" },
+        { "Yakınlaş", "Zoom in" },
+        { "Sığdır", "Fit" },
+        { "Kalem", "Pen" },
+        { "Silgi", "Eraser" },
+        { "Metin", "Text" },
+        { "Kırp", "Crop" },
+        { "Kalacak alanı sürükle, sonra Kırp düğmesine ya da Enter'a bas", "Drag the area to keep, then click Crop or press Enter" },
+        { "Yazmak istediğin yere tıkla, yaz, Enter'a bas", "Click where you want the text, type, press Enter" },
+        { "Görseller|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp;*.tif;*.tiff|Tüm dosyalar|*.*", "Images|*.png;*.jpg;*.jpeg;*.bmp;*.gif;*.webp;*.tif;*.tiff|All files|*.*" },
+        { "Bu dosya açılamadı. (WebP gibi bazı türleri Windows desteklemeyebilir.)", "This file could not be opened. (Windows may not support some formats such as WebP.)" },
+        { "Kaydedildi: ", "Saved: " },
+        { "Bir görsel sürükle, Ctrl+V ile yapıştır ya da Ctrl+O ile aç", "Drag an image here, paste with Ctrl+V or open with Ctrl+O" },
+        { "Kırpıldı (", "Cropped (" },
+        { "Panodaki görsel açıldı", "Opened the image from the clipboard" },
+        { "Sıfırla", "Reset" },
+        { "Kırpmayı sıfırla", "Reset crop" },
+        { "Hız", "Speed" },
+        { "Ses", "Sound" },
+        { "Sessiz", "Muted" },
+        { "Videoya yazı", "Text on video" },
+        { "Yazı rengi", "Text color" },
+        { "Konum", "Position" },
+        { "Üstte", "Top" },
+        { "Ortada", "Middle" },
+        { "Altta", "Bottom" },
+        { "Boyut", "Size" },
+        { "Küçük", "Small" },
+        { "Orta", "Medium" },
+        { "Büyük", "Large" },
+        { "Oynat", "Play" },
+        { "Durdur", "Pause" },
+        { "Boşluk", "Space" },
+        { "Başı buradan", "Start here" },
+        { "Sonu burası", "End here" },
+        { "Kaydet (MP4)", "Save (MP4)" },
+        { "FFmpeg bulunamadı: ffmpeg.exe dosyasını bu programın yanına koy.", "FFmpeg not found: put ffmpeg.exe next to this program." },
+        { "Bir video sürükle ya da Ctrl+O ile aç", "Drag a video here or open with Ctrl+O" },
+        { "Videolar|*.mp4;*.mov;*.mkv;*.webm;*.avi;*.m4v;*.wmv;*.flv;*.ts|Tüm dosyalar|*.*", "Videos|*.mp4;*.mov;*.mkv;*.webm;*.avi;*.m4v;*.wmv;*.flv;*.ts|All files|*.*" },
+        { "Bu dosya video olarak açılamadı.", "This file could not be opened as a video." },
+        { "FFmpeg bulunamadı: ffmpeg.exe'yi bu programın yanına koy", "FFmpeg not found: put ffmpeg.exe next to this program" },
+        { "Videoda kalacak alanı sürükle, bitince Enter ya da tekrar Kırp", "Drag the area to keep, then press Enter or Crop again" },
+        { "Orijinal dosyanın üzerine yazılamaz, başka bir ad seç.", "Can't overwrite the original file, choose another name." },
+        { "Kaydediliyor…", "Saving…" },
+        { "Kaydediliyor… %", "Saving… %" },
+        { "Kaydedilemedi", "Could not save" },
+        { "Kaydedilemedi.\n\n", "Could not save.\n\n" },
+        { "   |   seçili: ", "   |   selected: " },
+        { "   |   kırpılmış: ", "   |   cropped: " },
+        { "FFmpeg bulunamadı. ffmpeg.exe dosyasını HizliVideo.exe\'nin yanına koy.\n\nİndirme: https://www.gyan.dev/ffmpeg/builds/ (ffmpeg-release-essentials.zip → bin\ffmpeg.exe)", "FFmpeg not found. Put ffmpeg.exe next to HizliVideo.exe.\n\nDownload: https://www.gyan.dev/ffmpeg/builds/ (ffmpeg-release-essentials.zip → bin\ffmpeg.exe)" }
+    };
+    public static string T(string tr) { string en; return TR || !EN.TryGetValue(tr, out en) ? tr : en; }
+
     public static class G
     {
         // Segoe MDL2 / Fluent ikon kodları
