@@ -1,29 +1,31 @@
-# Hızlı Görsel
+# QuickPic
 
-**Windows için küçük, hızlı ve sade görsel düzenleyici.** Kurulum yok, tek exe (~35 KB). Açılır açılmaz kullanılır.
+**A tiny, fast and simple image editor for Windows.** No installer, a single ~35 KB exe. Opens instantly.
 
-## Özellikler
-- **Kalem** `P` ve **Silgi** `E`: Silgi şeffaf yapar, PNG kaydedince silinen yer boş kalır.
-- **Metin** `T`: Yazmak istediğin yere tıkla, yaz, Enter'a bas. Okunsun diye siyah kenarlıklı.
-- **Kırp** `C`: Alanı sürükle, **Kırp** düğmesine ya da Enter'a bas.
-- **Yakınlaştır:** `Ctrl + tekerlek` imlecin olduğu yere yakınlaşır. `Ctrl+0` sığdırır, `Ctrl+1` gerçek boyut. Boşluk ya da orta tuşla sürükleyip kaydırırsın.
-- **Geri al / ileri al:** `Ctrl+Z` / `Ctrl+Y`.
-- **Renk ve kalınlık:** `[` ve `]` tuşlarıyla kalınlığı küçültüp büyütürsün.
-- **Aç:** Sürükle-bırak, `Ctrl+V` ile panodan (ekran görüntüsü), `Ctrl+O`, ya da görseli exe'nin üzerine bırak.
-- **Kaydet:** `Ctrl+S` ile PNG ya da JPG.
-- Yüksek çözünürlüklü ekranlarda keskin görünür, koyu tema.
+## Features
+- **Pen** `P` and **Eraser** `E`. The eraser makes pixels transparent, so erased areas stay empty when saved as PNG.
+- **Text** `T`: click where you want it, type, press Enter. Drawn with a dark outline so it is readable on any background.
+- **Crop** `C`: drag an area, then click **Crop** or press Enter.
+- **Zoom:** `Ctrl + wheel` zooms toward the cursor, `Ctrl+0` fits to window, `Ctrl+1` shows actual size. Hold Space or the middle mouse button and drag to pan.
+- **Undo / redo:** `Ctrl+Z` / `Ctrl+Y`.
+- **Color and brush size.** `[` and `]` change the size.
+- **Open:** drag and drop, `Ctrl+V` from the clipboard (screenshots), `Ctrl+O`, or drop an image onto the exe.
+- **Save:** `Ctrl+S` as PNG or JPG.
+- Sharp on high-DPI screens, dark theme.
 
-## İndir
-[Releases](../../releases) sayfasından `HizliGorsel.exe`yi indir ve çift tıkla.
+The interface is in Turkish for now.
 
-Windows "bilinmeyen yayımcı" uyarısı verebilir (program imzalı değil): **Ek bilgi → Yine de çalıştır**. İstersen aşağıdaki gibi kendin derleyebilirsin.
+## Download
+Get `HizliGorsel.exe` from the [Releases](../../releases) page and double-click it.
 
-## Kendin derle
-Ekstra bir şey kurmana gerek yok; Windows'un içindeki .NET derleyicisi yeterli:
+Windows may show an "unknown publisher" warning because the exe is not signed: click **More info → Run anyway**. If you prefer, build it yourself as shown below.
+
+## Build it yourself
+Nothing to install. The .NET compiler that ships with Windows is enough:
 
 ```powershell
 & "C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe" -nologo -codepage:65001 -target:winexe -out:HizliGorsel.exe -r:System.Windows.Forms.dll -r:System.Drawing.dll HizliGorsel.cs Ui.cs
 ```
 
-## Lisans
+## License
 MIT
