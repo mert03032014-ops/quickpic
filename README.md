@@ -16,7 +16,7 @@
 The interface is in English, or in Turkish when Windows is set to Turkish.
 
 ## Download
-Get `HizliGorsel.exe` from the [Releases](../../releases) page and double-click it.
+Get `Quickpic.exe` from the [Releases](../../releases) page and double-click it.
 
 Windows may show an "unknown publisher" warning because the exe is not signed: click **More info → Run anyway**. If you prefer, build it yourself as shown below.
 
@@ -38,7 +38,7 @@ Nothing to install. The .NET compiler that ships with Windows is enough:
 - **Geri al / ileri al:** `Ctrl+Z` / `Ctrl+Y`. Kalınlık için `[` ve `]`.
 - **Aç:** Sürükle-bırak, `Ctrl+V` (ekran görüntüsü), `Ctrl+O`. **Kaydet:** `Ctrl+S` ile PNG ya da JPG.
 
-**İndir:** [Releases](../../releases) sayfasından `HizliGorsel.exe`yi indir ve çift tıkla. "Bilinmeyen yayımcı" uyarısında **Ek bilgi → Yine de çalıştır**.
+**İndir:** [Releases](../../releases) sayfasından `Quickpic.exe`yi indir ve çift tıkla. "Bilinmeyen yayımcı" uyarısında **Ek bilgi → Yine de çalıştır**.
 
 ## License / Lisans
 MIT
